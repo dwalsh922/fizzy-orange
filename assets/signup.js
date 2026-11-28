@@ -8,7 +8,7 @@
   // Cloudflare Turnstile, the "are you a person" check (functions/_lib/turnstile.ts). Loaded the first time a
   // fan starts filling in a form, invisible unless Cloudflare wants a tick in a box. Empty key = switched off.
   // If it can't load (blocked, offline, a local preview) the form still sends; the server decides.
-  const TURNSTILE_SITE_KEY = '';
+  const TURNSTILE_SITE_KEY = '0x4AAAAAAGXkr-dsgz7lKNn0';
   let turnstileLoad = null;
   function loadTurnstile(){
     if (!TURNSTILE_SITE_KEY) return Promise.resolve(null);
