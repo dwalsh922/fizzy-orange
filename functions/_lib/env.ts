@@ -7,6 +7,8 @@ export interface Env {
   DB?: D1Database;                // D1 database for the mailing list
   BOUNCER_API_KEY?: string;       // secret: Bouncer checks each new sign-up's inbox really exists (pay as you go)
   BOUNCER_API_BASE?: string;      // local testing only; defaults to Bouncer's API
+  TURNSTILE_SECRET_KEY?: string;  // secret: Cloudflare Turnstile, the "are you a person" check on sign-ups (functions/_lib/turnstile.ts)
+  TURNSTILE_API_BASE?: string;    // local testing only; defaults to Cloudflare's siteverify
   // Sending the designed emails. Resend is used when RESEND_API_KEY is set; Amazon SES takes over
   // when the three AWS values are set (pay per email, for lists past Resend's free 100 a day).
   RESEND_API_KEY?: string;        // secret

@@ -3,8 +3,11 @@ import { checkEmail } from "../_lib/email";
 import { cleanName, ensureList, hashIp, newToken, ON_LIST } from "../_lib/list";
 import { bouncerOn, checkInbox, type Inbox } from "../_lib/bouncer";
 import { welcomeNewFan } from "../_lib/welcome";
+import { humanCheck } from "../_lib/turnstile";
 
 // Public mailing-list sign-up: first name + email.
+//   0. The "are you a person" check (Cloudflare Turnstile, when TURNSTILE_SECRET_KEY is set), before anything
+//      that costs a credit or sends an email.
 //   1. Free checks: the shape, typos in common providers, throwaway inboxes, a domain that can't get email.
 //   2. The instant inbox check (Bouncer, when BOUNCER_API_KEY is set): an inbox that doesn't exist is turned
 //      away on the spot, so the fan can fix a typo. Anything Bouncer can't answer is let through.
@@ -37,6 +40,9 @@ const subscribe: PagesFunction<Env> = async (ctx) => {
   if (String(form.get("company") ?? "")) return json({ ok: true, state: "joined", message: "You're on the list. See you down the front." }); // bot trap
   const name = cleanName(form.get("first_name"));
   if (!name) return json({ ok: false, field: "name", message: "Add your first name so we can say hi properly." }, 400);
+  if (!(await humanCheck(env, String(form.get("cf-turnstile-response") ?? ""), request.headers.get("cf-connecting-ip")))) {
+    return json({ ok: false, code: "human", message: "We couldn't check you're a real person. Give it a moment, then press the button again." }, 400);
+  }
   const check = await checkEmail(String(form.get("email") ?? ""), form.get("confirmed") === "1");
   if (!check.ok) return json({ ...check, field: "email" }, 400);
   if (!env.DB) return json({ ok: false, message: "Sign-ups open soon. Email the band in the meantime." }, 503);
