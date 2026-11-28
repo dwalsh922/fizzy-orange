@@ -36,7 +36,7 @@
     let ts = null, widget = null, failed = false, asking = false, started = null;
     const startCheck = () => started || (started = loadTurnstile().then(t => {
       ts = t;
-      if (t) widget = t.render(check, { sitekey: TURNSTILE_SITE_KEY, action: 'signup', appearance: 'interaction-only', theme: 'dark', 'response-field': false,
+      if (t) widget = t.render(check, { sitekey: TURNSTILE_SITE_KEY, action: 'signup', appearance: 'interaction-only', theme: 'light', 'response-field': false,
         'error-callback': () => { failed = true; },
         'before-interactive-callback': () => { asking = true; check.style.marginTop = '12px'; },
         'after-interactive-callback': () => { asking = false; } });
